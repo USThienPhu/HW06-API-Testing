@@ -107,12 +107,20 @@ Mỗi API được thực hiện theo đúng quy trình 5 bước (không dùng 
 
 ## 4. Tổng hợp Báo cáo Lỗi & GitHub Issues
 
-Toàn bộ **10 bugs** đều được ghi nhận chi tiết kèm vị trí code và tái hiện tại:
-- `reports/bugs/api1_login_bugs.md` (`BUG-A1-01` đến `BUG-A1-04`)
-- `reports/bugs/api2_checkout_bugs.md` (`BUG-A2-01` đến `BUG-A2-04`)
-- `reports/bugs/api3_admin_order_status_bugs.md` (`BUG-A3-01` đến `BUG-A3-02`)
+Toàn bộ **10 bugs** đều được ghi nhận chi tiết kèm vị trí code trong báo cáo Markdown (`reports/bugs/api1_login_bugs.md`, `reports/bugs/api2_checkout_bugs.md`, `reports/bugs/api3_admin_order_status_bugs.md`) và được tạo Issue kèm ảnh chụp lỗi thực tế trên trang [GitHub Issues](https://github.com/USThienPhu/HW06-API-Testing/issues):
 
-*(Lưu ý: Sinh viên bổ sung link và ảnh chụp màn hình từng GitHub Issue kèm ảnh lỗi tại mục này sau khi hoàn tất upload ảnh lên GitHub Issues.)*
+| Bug ID | API | Mô tả ngắn | Mức độ | GitHub Issue (kèm ảnh lỗi) |
+| :--- | :--- | :--- | :---: | :--- |
+| `BUG-A1-01` | `POST /api/login` | Lộ mật khẩu plaintext `user.password` (`SEC-01`) | Critical | [Issue #1](https://github.com/USThienPhu/HW06-API-Testing/issues/1) |
+| `BUG-A1-02` | `POST /api/login` | Khóa sớm sau 2 lần sai (`+2`) & khóa `180s` thay vì `30s` (`FR-02`) | High | [Issue #2](https://github.com/USThienPhu/HW06-API-Testing/issues/2) |
+| `BUG-A1-03` | `POST /api/login` | JWT Token thiếu `exp` claim (`SEC-02`) | Medium | [Issue #3](https://github.com/USThienPhu/HW06-API-Testing/issues/3) |
+| `BUG-A1-04` | `POST /api/login` | Email sai định dạng / body rỗng trả `401` thay vì `400` | Low | [Issue #4](https://github.com/USThienPhu/HW06-API-Testing/issues/4) |
+| `BUG-A2-01` | `POST /api/checkout` | Client-side price tampering `total_amount` (`FR-08`) | Critical | [Issue #5](https://github.com/USThienPhu/HW06-API-Testing/issues/5) |
+| `BUG-A2-02` | `POST /api/checkout` | Giỏ hàng không được xóa sau checkout (`FR-08`) | High | [Issue #6](https://github.com/USThienPhu/HW06-API-Testing/issues/6) |
+| `BUG-A2-03` | `POST /api/checkout` | Cho phép checkout khi giỏ hàng trống (`FR-08`) | High | [Issue #7](https://github.com/USThienPhu/HW06-API-Testing/issues/7) |
+| `BUG-A2-04` | `POST /api/checkout` | Chấp nhận `shipping_address` rỗng `""` | Medium | [Issue #8](https://github.com/USThienPhu/HW06-API-Testing/issues/8) |
+| `BUG-A3-01` | `PUT /api/admin/orders/:id/status` | Broken Access Control — customer gọi được API Admin (`FR-12`, `SEC-03`) | Critical | [Issue #9](https://github.com/USThienPhu/HW06-API-Testing/issues/9) |
+| `BUG-A3-02` | `PUT /api/admin/orders/:id/status` | Cho phép chuyển `canceled → delivered` (`FR-10`, `FR-13`) | High | [Issue #10](https://github.com/USThienPhu/HW06-API-Testing/issues/10) |
 
 ---
 
