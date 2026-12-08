@@ -64,3 +64,19 @@
 | TC-A3-34 | Schema | Not found error schema | `:id = 999999` | 404 | JSON has `error: "Order not found"` |
 | TC-A3-35 | Schema | Response `Content-Type` is JSON | Valid transition | 200 | `Content-Type` contains `application/json` |
 | TC-A3-36 | Schema | Persisted status matches updated value | Update → `GET /api/orders/:id` | 200 | `order.status` equals requested status |
+
+---
+
+## 2. Human Audit (Review of AI-Generated Test Cases)
+
+| ID | Verdict | Reasoning (ISTQB / RFC / Spec) | Human Fix / Refinement |
+|---|---|---|---|
+| TC-A3-01 – TC-A3-04 | `VALID` | Covers all valid enum transitions per `FR-10`. | Keep as-is. |
+| TC-A3-05 – TC-A3-10 | `VALID` | Covers invalid enums, missing fields, and ID boundary values (ISTQB FL §4.2.2). | Keep as-is. |
+| TC-A3-11 – TC-A3-20 | `VALID` | Covers valid and invalid forward/backward state transitions (ISTQB FL §4.2.4). | Keep as-is. |
+| TC-A3-21 | `INCOMPLETE` | `FR-10` diagram shows `shipping → delivered` only, while prose says *"Khi đơn hàng đã ở trạng thái `shipping`, User không được phép tự hủy — chỉ Admin mới có thể thao tác."* AI did not clarify the ambiguity between diagram and prose. | Note ambiguity: Per `FR-10` diagram, `shipping → canceled` is disallowed (`400`); flag spec ambiguity in report. |
+| TC-A3-22 – TC-A3-23 | `INCOMPLETE` | AI checked `delivered → canceled` and `canceled → confirmed`, but **missed the cross-final-state transition `canceled → delivered`**! | Add `canceled → delivered` (`400`) in Extended Cases (`TC-A3-EXT-01`). |
+| TC-A3-24 – TC-A3-31 | `VALID` | Covers `SEC-02`, `SEC-03`, `SEC-05`, `SEC-06`. | Keep as-is. |
+| TC-A3-32 – TC-A3-36 | `VALID` | Schema and persistence verification. | Keep as-is. |
+
+**Audit Summary (API 3):** Total = 36 | `VALID` = 33 | `INCOMPLETE` = 3 | `INVALID` = 0
