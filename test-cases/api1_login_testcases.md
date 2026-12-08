@@ -64,3 +64,24 @@
 | TC-A1-34 | Schema | Error response schema on 401 | Invalid credentials | 401 | JSON contains `error` (string), no stack trace |
 | TC-A1-35 | Schema | Error response schema on 403 lockout | Locked account | 403 | JSON contains `error` (string) |
 | TC-A1-36 | Schema | Response `Content-Type` header is JSON | Valid credentials | 200 | `Content-Type` contains `application/json` |
+
+---
+
+## 2. Human Audit (Review of AI-Generated Test Cases)
+
+| ID | Verdict | Reasoning (ISTQB / RFC / Spec) | Human Fix / Refinement |
+|---|---|---|---|
+| TC-A1-01 – TC-A1-04 | `VALID` | Covers valid/invalid equivalence partitions per ISTQB FL §4.2.1 and `FR-02`. | Keep as-is. |
+| TC-A1-05 – TC-A1-12 | `INCOMPLETE` | `eshop-sut/README.md` FR-02 specifies HTML5 `type="email"` on UI, while `api_specification.md` does not explicitly define 400 vs 401 on backend. AI assumed 400 without checking `400 or 401` tolerance or server-side validation. | Clarify expected: `400` per strict input validation (and log bug if backend returns `401`/`500`). |
+| TC-A1-13 | `INVALID` | Expected status `401` is ambiguous ("Fails or trims consistently" is not a deterministic oracle per ISTQB FL §1.1). | Fix oracle: Expect `401` (or `400` invalid email format per RFC 5322) because leading/trailing spaces are invalid in email local/domain parts. |
+| TC-A1-14 | `VALID` | Boundary Value Analysis (ISTQB FL §4.2.2) for RFC 5321 max email length (254 chars). | Keep as-is. |
+| TC-A1-15 – TC-A1-16 | `INCOMPLETE` | AI checked HTTP 401 but did not verify that `login_attempts` incremented by **exact 1** (`FR-02`), which can be observed by testing whether the 2nd attempt locks the account! | Refine TC-A1-16: After 2nd wrong password, attempt a **valid** login immediately — must still succeed `200` (proving lock did NOT trigger at attempt 2). |
+| TC-A1-17 – TC-A1-24 | `VALID` | Covers FR-02 3-attempt lockout state transitions (ISTQB FL §4.2.4). | Keep as-is (note: TC-A1-20 wait > 30s must be tested against actual 30s spec). |
+| TC-A1-25 – TC-A1-28 | `VALID` | Covers `SEC-05` SQLi and CWE-204 User Enumeration. | Keep as-is. |
+| TC-A1-29 | `INCOMPLETE` | AI checked JWT structure (`id`, `role`), but missed checking `exp` (token expiration) per RFC 7519 & `SEC-02`. | Add assertion checking `exp` claim exists. |
+| TC-A1-30 – TC-A1-31 | `VALID` | Covers malformed content-type and mandatory `X-Student-Id` header. | Keep as-is. |
+| TC-A1-32 | `VALID` | Checks top-level response keys. | Keep as-is. |
+| TC-A1-33 | `INCOMPLETE` | AI checked `user.id`, `user.email`, `user.role`, but **failed to assert that `user.password` is NOT returned** (`SEC-01`)! | Add explicit negative assertion: `pm.expect(res.user).to.not.have.property('password')`. |
+| TC-A1-34 – TC-A1-36 | `VALID` | Schema and Content-Type checks. | Keep as-is. |
+
+**Audit Summary (API 1):** Total = 36 | `VALID` = 24 | `INCOMPLETE` = 11 | `INVALID` = 1
