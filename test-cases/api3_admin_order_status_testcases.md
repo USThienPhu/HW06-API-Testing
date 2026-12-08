@@ -80,3 +80,15 @@
 | TC-A3-32 – TC-A3-36 | `VALID` | Schema and persistence verification. | Keep as-is. |
 
 **Audit Summary (API 3):** Total = 36 | `VALID` = 33 | `INCOMPLETE` = 3 | `INVALID` = 0
+
+---
+
+## 3. Human-Extended Test Cases (Missed by AI — 5 Test Cases)
+
+| ID | Category | Test Case Name | Input / Sequence | Expected Status | Expected Behavior | Why AI Missed It |
+|---|---|---|---|---|---|---|
+| TC-A3-EXT-01 | State (`FR-10`) | Cross-final-state transition `canceled → delivered` | Order in `canceled` → `PUT .../status {"status":"delivered"}` | 400 | Must reject transition out of final state `canceled` | AI tested `delivered → canceled` and `canceled → confirmed`, but skipped the specific `canceled → delivered` edge in the full 5x5 transition matrix. |
+| TC-A3-EXT-02 | State (`FR-10`) | Self-transition `pending → pending` and `delivered → delivered` | Order in `delivered` → `PUT .../status {"status":"delivered"}` | 400 | Self-transition on final state must be rejected | AI rarely generates self-loop edges (`S → S`) in state transition tables unless explicitly prompted. |
+| TC-A3-EXT-03 | Security (`SEC-03`) | Customer user updates ANOTHER user's order via admin endpoint | Customer B token updates Customer A's order | 403 | Must reject non-admin token (`role !== 'admin'`) | AI tested `TC-A3-26` generically without verifying cross-user order tampering via admin route. |
+| TC-A3-EXT-04 | Security (`SEC-03`) | Case-sensitivity bypass in `status` (`"CONFIRMED"`) | `{"status": "CONFIRMED"}` | 400 | Reject non-canonical enum casing | AI only tested lowercase valid enums and completely unrelated strings. |
+| TC-A3-EXT-05 | State (`FR-13`) | Canceled order transitioned to `delivered` inflates Dashboard revenue | `canceled → delivered` check | 400 | Must not be allowed, otherwise `FR-13` revenue calculation is corrupted | AI did not connect `FR-10` state integrity to `FR-13` Dashboard revenue aggregation. |
