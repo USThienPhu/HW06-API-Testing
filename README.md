@@ -40,6 +40,10 @@
 6. **Data-Driven Testing:** `EShop_DataDriven.postman_collection.json` chạy với `postman/data/login_data.csv` (`pm.iterationData`).
 7. **Newman CLI & HTML Reports:** Xuất báo cáo chi tiết bằng `newman-reporter-htmlextra` tại `reports/newman/`.
 
+### Bằng chứng Header `X-Student-Id: 23120327` (Postman Console)
+
+![Postman Console X-Student-Id 23120327](reports/screenshots/postman_console_header.jpg)
+
 ---
 
 ## 3. Danh mục Tài liệu Nộp bài
