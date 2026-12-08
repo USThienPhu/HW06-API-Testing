@@ -85,3 +85,16 @@
 | TC-A1-34 – TC-A1-36 | `VALID` | Schema and Content-Type checks. | Keep as-is. |
 
 **Audit Summary (API 1):** Total = 36 | `VALID` = 24 | `INCOMPLETE` = 11 | `INVALID` = 1
+
+---
+
+## 3. Human-Extended Test Cases (Missed by AI — 6 Test Cases)
+
+| ID | Category | Test Case Name | Input / Sequence | Expected Status | Expected Behavior | Why AI Missed It |
+|---|---|---|---|---|---|---|
+| TC-A1-EXT-01 | Security (`SEC-01`) | Response must NOT expose `user.password` | Valid login (`test@eshop.com`) | 200 | `user` object must omit `password` and `locked_until` sensitive internals | AI focused on positive schema presence (`id`, `email`, `role`) rather than negative sensitive-field exclusion. |
+| TC-A1-EXT-02 | State (`FR-02`) | Exact counter increment check (2nd fail must NOT lock) | Fail #1 → Fail #2 → Valid login immediately | 401 → 401 → 200 | Counter increments by `+1` each time (`0→1→2`), so 3rd attempt with valid password must succeed | AI generated sequential lock tests assuming `+1` without designing a probe right after attempt #2 to catch off-by-one/off-by-two bugs. |
+| TC-A1-EXT-03 | State (`FR-02`) | Lockout duration must be 30s (not 180s) | Trigger lock (3 fails) → wait 31s → valid login | 200 | Account unlocks after 30 seconds per `FR-02` | AI only tested "after 30s" conceptually without verifying the upper bound against hardcoded longer lockouts. |
+| TC-A1-EXT-04 | Security (`SEC-02`) | JWT token must include `exp` claim | Valid login → decode JWT | 200 | `payload.exp` is defined and finite | AI checked `id` and `role` claims from `api_specification.md` but overlooked RFC 7519 token expiry. |
+| TC-A1-EXT-05 | Domain/BVA | Case-insensitive email login | `TEST@ESHOP.COM`, `Test1234!` | 200 | Email local/domain comparison should follow standard UX or reject consistently | AI only used exact lowercase strings from the spec examples. |
+| TC-A1-EXT-06 | Security/Robustness | Empty JSON body `{}` or non-object JSON `[]` | `{}` or `[]` | 400 | Returns 400 Bad Request without crashing | AI tested missing individual keys but not completely empty/non-object JSON payloads. |
