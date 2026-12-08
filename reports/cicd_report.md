@@ -22,11 +22,15 @@
 - **Commit:** `a12f419a381ba585c3dca33fe4de29d57883f89e` (`a12f419`)
 - **Link GitHub Actions Run:** `https://github.com/USThienPhu/HW06-API-Testing/actions/runs/48032476881`
 - **Kết quả:** `completed` — `success` (5/5 iterations Data-Driven PASS, 0 failed assertions).
-- **Ảnh chụp màn hình:** *(Chèn ảnh chụp trang GitHub Actions Run `48032476881`: `ci_pass.png`)*
+- **Ảnh chụp màn hình:**
+
+![GitHub Actions Run PASS](screenshots/ci_pass.png)
 
 ### Lần chạy 2 — Có 1 Test Case FAIL
 - **Cách tái hiện:** Sửa `expectedStatus` của dòng `Wrong Password` trong `postman/data/login_data.csv` từ `401` thành `400`, commit & push để kích hoạt CI fail, sau đó revert lại bằng commit `6c90521`.
 - **Commit:** `3f5268895ba4160bb1507c174f5ecfec34cede08` (`3f52688`)
 - **Link GitHub Actions Run:** `https://github.com/USThienPhu/HW06-API-Testing/actions/runs/48032723484`
 - **Kết quả:** `completed` — `failure` (4/5 PASS, 1/5 FAIL: `[Wrong Password] Status is 400` — actual `401`).
-- **Ảnh chụp màn hình:** *(Chèn ảnh chụp trang GitHub Actions Run `48032723484`: `ci_fail.png`)*
+- **Ảnh chụp màn hình:**
+
+![GitHub Actions Run FAIL](screenshots/ci_fail.png)
