@@ -10,7 +10,8 @@
 | :--- | :--- |
 | **Họ tên sinh viên (in hoa):** | THÁI THIÊN PHÚ |
 | **MSSV:** | 23120327 |
-| **Lớp / Khoá:** | *(Sinh viên điền lớp/khoá)* |
+| **Lớp / Khoá:** | Kiểm thử phần mềm - CQ2023/3 |
+| **Giảng viên:** | Lâm Quan Vũ |
 | **Mã bài tập:** | HW06-AI (API Testing) |
 | **Ngày làm bài:** | 08/12/2026 |
 | **Công cụ AI đã dùng:** | Gemini (Antigravity Agent) |
@@ -63,5 +64,8 @@ AI rất mạnh ở việc phân rã đặc tả thành các phân vùng tương
 | Họ tên sinh viên (in hoa): | THÁI THIÊN PHÚ |
 | :--- | :--- |
 | **MSSV:** | 23120327 |
+| **Lớp / Khoá:** | Kiểm thử phần mềm - CQ2023/3 |
 | **Môn học:** | CS423 / CSC13003 – Kiểm chứng Phần mềm |
+| **Giảng viên:** | Lâm Quan Vũ |
 | **Ngày:** | 08/12/2026 |
+| **Chữ ký:** | Thái Thiên Phú |

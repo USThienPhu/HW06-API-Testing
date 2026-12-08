@@ -63,3 +63,20 @@ def generate_api_test_suite(api_spec_path: str, srs_path: str, endpoint: str, st
     )
     return collection
 ```
+
+---
+
+## 3. Mã Mermaid (Dùng để vẽ & chỉnh sửa sơ đồ kiến trúc)
+
+```mermaid
+flowchart TD
+    A["Input: api_specification.md + README.md (FR/SEC)"] --> B["Step 1: Endpoint & Constraint Parser"]
+    B --> C["Step 2: Domain Partitions & BVA Prompt"]
+    B --> D["Step 3: State Transition Prompt (FR-02 / FR-10)"]
+    B --> E["Step 4: Security & Schema Prompt (SEC-01..SEC-07)"]
+    C & D & E --> F["Step 5: Human Audit Gate (VALID / INVALID / INCOMPLETE)"]
+    F --> G["Step 6: Human Extension (>= 5 Missed Edge Cases)"]
+    G --> H["Step 7: Postman Collection v2.1 + Pre-request (X-Student-Id)"]
+    H --> I["Newman Execution + HTML Report + Bug Reports"]
+    C & D & E --> J["AI Audit Logger -> ai_audit_report.md"]
+```

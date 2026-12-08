@@ -14,6 +14,9 @@
 | **Ngày:** | 08/12/2026 |
 | **Họ tên sinh viên:** | THÁI THIÊN PHÚ |
 | **MSSV:** | 23120327 |
+| **Lớp / Khoá:** | Kiểm thử phần mềm - CQ2023/3 |
+| **Giảng viên:** | Lâm Quan Vũ |
+| **Chữ ký:** | Thái Thiên Phú |
 
 ## **2. Câu hỏi Khai báo**
 
