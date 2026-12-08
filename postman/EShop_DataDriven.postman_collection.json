@@ -1,0 +1,51 @@
+{
+  "info": {
+    "_postman_id": "hw06-eshop-datadriven-23120327",
+    "name": "EShop_HW06_DataDriven_23120327",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get('studentId') || '23120327';",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: studentId });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Data-Driven Login Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = Number(pm.iterationData.get('expectedStatus'));",
+              "pm.test('[' + pm.iterationData.get('caseName') + '] Status is ' + expected, () => {",
+              "  pm.response.to.have.status(expected);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "login"]
+        }
+      }
+    }
+  ]
+}

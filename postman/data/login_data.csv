@@ -1,0 +1,6 @@
+email,password,expectedStatus,caseName
+test@eshop.com,Test1234!,200,Valid Customer Login
+admin@eshop.com,Admin123!,200,Valid Admin Login
+test@eshop.com,WrongPass1!,401,Wrong Password
+notfound@eshop.com,Test1234!,401,Non-existent Email
+admin@eshop.com' OR '1'='1,anything,401,SQL Injection Payload
