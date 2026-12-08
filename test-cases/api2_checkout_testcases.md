@@ -64,3 +64,21 @@
 | TC-A2-34 | Schema | 401/403 error response schema | Missing/invalid token | 401 / 403 | JSON error object or standard error message |
 | TC-A2-35 | Schema | Created order persisted in DB matches schema | Checkout → `GET /api/orders/:id` | 200 | Order has `id`, `user_id`, `total_amount`, `status`, `shipping_address` |
 | TC-A2-36 | Schema | Mandatory `X-Student-Id` header injected | Pre-request script | 200 | `X-Student-Id: 23120327` present |
+
+---
+
+## 2. Human Audit (Review of AI-Generated Test Cases)
+
+| ID | Verdict | Reasoning (ISTQB / RFC / Spec) | Human Fix / Refinement |
+|---|---|---|---|
+| TC-A2-01 – TC-A2-02 | `VALID` | Valid equivalence classes per ISTQB FL §4.2.1. | Keep as-is. |
+| TC-A2-03 – TC-A2-06 | `INCOMPLETE` | `FR-08` states: *"Backend phải tự tính lại tổng tiền; không chấp nhận giá trị `total_amount` do client gửi lên"*. AI treated `total_amount` as a validated input rather than checking that server recalculates from cart regardless of client value. | Clarify oracle: Either reject `<= 0` with `400`, OR ignore client `total_amount` and compute from cart (`order.total_amount === cartTotal`). Never store `0` or `-50000`. |
+| TC-A2-07 – TC-A2-10 | `VALID` | Invalid/missing `shipping_address` partitions. | Keep as-is. |
+| TC-A2-11 – TC-A2-14 | `VALID` | BVA, UTF-8, and empty body checks. | Keep as-is. |
+| TC-A2-15 – TC-A2-22 | `VALID` | Covers cart-checkout-order state lifecycle (`FR-07`, `FR-08`, `FR-10`). | Keep as-is. |
+| TC-A2-23 – TC-A2-25 | `VALID` | Covers `SEC-02` JWT authentication enforcement. | Keep as-is. |
+| TC-A2-26 – TC-A2-27 | `INCOMPLETE` | AI wrote `200 / 400` without verifying the persisted `order.total_amount` via `GET /api/orders/:id`. | Add follow-up `GET /api/orders/:id` assertion verifying `order.total_amount === expectedCartTotal`. |
+| TC-A2-28 – TC-A2-31 | `VALID` | Covers Mass Assignment (`SEC-06`), SQLi (`SEC-05`), XSS (`SEC-04`). | Keep as-is. |
+| TC-A2-32 – TC-A2-36 | `VALID` | Schema and header validation. | Keep as-is. |
+
+**Audit Summary (API 2):** Total = 36 | `VALID` = 30 | `INCOMPLETE` = 6 | `INVALID` = 0
