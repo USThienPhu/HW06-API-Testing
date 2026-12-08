@@ -1,0 +1,13 @@
+{
+  "name": "hw06-api-testing",
+  "version": "1.0.0",
+  "description": "HW06 API Testing Suite for EShop SUT (23120327 - Thai Thien Phu)",
+  "scripts": {
+    "test:api": "newman run postman/EShop_HW06.postman_collection.json -e postman/EShop_Local.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman/newman-report.html"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
