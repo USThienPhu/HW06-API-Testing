@@ -1,7 +1,9 @@
 # Thiết kế Agent Skill — AI-Driven API Test Generator (Mục 7, Bloom-AI G9.5)
 
 - **Skill Implementation:** `skills/api-test-generator/SKILL.md` & `skills/ai-audit-logger/SKILL.md`
-- **Sơ đồ kiến trúc (Self-drawn PNG):** *(Sinh viên tự vẽ và chèn file `reports/agent_skill_architecture.png` vào đây — không dùng AI vẽ trực tiếp)*
+- **Sơ đồ kiến trúc (Self-drawn PNG):**
+
+![Agent Skill Architecture](agent_skill_architecture.png)
 
 ---
 
