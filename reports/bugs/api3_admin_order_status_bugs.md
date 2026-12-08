@@ -5,6 +5,7 @@ Dựa trên kết quả chạy thực tế bằng Newman (`reports/newman/api3_a
 ---
 
 ## BUG-A3-01: Broken Access Control — Customer thường có thể đổi trạng thái đơn hàng qua API Admin — Vi phạm `FR-12` & `SEC-03`
+- **GitHub Issue:** [#9](https://github.com/USThienPhu/HW06-API-Testing/issues/9) *(kèm ảnh chụp lỗi)*
 - **Mức độ:** Critical (Security)
 - **Test Case phát hiện:** `TC-A3-26` & `TC-A3-EXT-03`
 - **Mô tả:** Endpoint `PUT /api/admin/orders/:id/status` chỉ dùng middleware `authenticateToken` mà không kiểm tra `req.user.role === 'admin'`. Khi gửi JWT của tài khoản khách hàng (`test@eshop.com`), hệ thống vẫn trả về `200 OK` và cập nhật trạng thái đơn hàng.
@@ -12,6 +13,7 @@ Dựa trên kết quả chạy thực tế bằng Newman (`reports/newman/api3_a
 - **Vị trí code:** `eshop-sut/backend/server.js` dòng 525.
 
 ## BUG-A3-02: Cho phép chuyển từ trạng thái kết thúc `canceled` sang `delivered` — Vi phạm `FR-10` & `FR-13`
+- **GitHub Issue:** [#10](https://github.com/USThienPhu/HW06-API-Testing/issues/10) *(kèm ảnh chụp lỗi)*
 - **Mức độ:** High (State Machine / Business Logic)
 - **Test Case phát hiện:** `TC-A3-EXT-01` & `TC-A3-EXT-05` (Human-extended)
 - **Mô tả:** Theo `FR-10`, `delivered` và `canceled` là các **trạng thái kết thúc (Final States)** — không được chuyển sang bất kỳ trạng thái nào khác. Tuy nhiên, backend cho phép chuyển `canceled → delivered` (`200 OK`), làm sai lệch luôn tổng doanh thu Dashboard (`FR-13`).
