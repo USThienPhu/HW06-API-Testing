@@ -82,3 +82,15 @@
 | TC-A2-32 – TC-A2-36 | `VALID` | Schema and header validation. | Keep as-is. |
 
 **Audit Summary (API 2):** Total = 36 | `VALID` = 30 | `INCOMPLETE` = 6 | `INVALID` = 0
+
+---
+
+## 3. Human-Extended Test Cases (Missed by AI — 5 Test Cases)
+
+| ID | Category | Test Case Name | Input / Sequence | Expected Status | Expected Behavior | Why AI Missed It |
+|---|---|---|---|---|---|---|
+| TC-A2-EXT-01 | Security (`FR-08`) | Tampered `total_amount: 1` persisted check | Add 100,000₫ item to cart → Checkout with `total_amount: 1` → `GET /api/orders/:id` | 200 / 400 | `order.total_amount` must equal `100000` (not `1`) | AI did not chain `POST /api/checkout` with `GET /api/orders/:id` to verify DB persistence of tampered amount. |
+| TC-A2-EXT-02 | State (`FR-08`) | Cart must be empty immediately after checkout | Add item → Checkout → `GET /api/cart` | 200 | `GET /api/cart` returns `[]` | AI assumed cart clearing without verifying against `userCarts` state in `GET /api/cart`. |
+| TC-A2-EXT-03 | Security (`FR-08`) | Checkout with `total_amount: -1000` when cart has items | Add item → Checkout with `total_amount: -1000` | 400 / 200 | Must reject or ignore `-1000` (`order.total_amount > 0`) | AI tested negative total in isolation without checking DB state. |
+| TC-A2-EXT-04 | Security (`SEC-02`) | Checkout with JWT signed with wrong secret | Forged HS256 JWT | 403 | Rejects forged signature | AI only tested malformed string `"abc.def"`, not structurally valid JWT with invalid signature. |
+| TC-A2-EXT-05 | Robustness | Floating-point precision `total_amount: 99999.999` | Cart item → Checkout | 200 / 400 | Handled cleanly without rounding exploit | AI only used integer amounts from spec examples. |
